@@ -24,6 +24,7 @@ npm run preview
 - `src/data.ts` — product names, categories, descriptions, and product image URLs.
 - `src/translations.ts` — Indonesian and English copy for the site.
 - `src/i18n.tsx` — shared language state and language switch.
+- `src/WhatsAppButton.tsx` — floating WhatsApp button, phone number, and prefilled message.
 - `src/App.tsx` — page sections, interactions, navigation, FAQ, dealer search.
 - `src/AboutPage.tsx` and `about.html` — the full About page and its page metadata.
 - `src/index.css` — base styles and brand color tokens.

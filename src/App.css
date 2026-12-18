@@ -1643,6 +1643,59 @@
   font-weight: 600;
 }
 
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(11, 45, 28, 0.25);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: width 0.25s ease, padding 0.25s ease, gap 0.25s ease, background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  width: 176px;
+  padding: 0 18px 0 14px;
+  justify-content: flex-start;
+  gap: 10px;
+  transform: translateY(-2px);
+  background: #1fbd5a;
+  box-shadow: 0 11px 28px rgba(11, 45, 28, 0.32);
+}
+
+.whatsapp-float-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+
+.whatsapp-float-label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.25s ease, opacity 0.2s ease;
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label {
+  max-width: 120px;
+  opacity: 1;
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;
@@ -2089,6 +2142,11 @@
 
   .footer-bottom span:nth-child(2) {
     display: none;
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
   }
 }
 

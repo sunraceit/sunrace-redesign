@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Menu, MoveUpRight, X } from 'lucide-react';
 import { LanguageSwitch, useLanguage, type Language } from './i18n';
 import { translations } from './translations';
+import WhatsAppButton from './WhatsAppButton';
 
 type AboutCopy = (typeof translations)[Language]['about'];
 const BASE_URL = import.meta.env.BASE_URL;
@@ -139,6 +140,7 @@ export default function AboutPage() {
           <a href="#top">{copy.backToTop}</a>
         </div>
       </footer>
+      <WhatsAppButton label={copy.whatsappLabel} />
     </div>
   );
 }

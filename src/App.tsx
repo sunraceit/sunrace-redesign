@@ -25,6 +25,7 @@ import {
 import { products, type Product, type ProductCategory } from './data';
 import { LanguageSwitch, useLanguage, type Language } from './i18n';
 import { translations } from './translations';
+import WhatsAppButton from './WhatsAppButton';
 
 type HomeCopy = (typeof translations)[Language]['home'];
 
@@ -456,6 +457,7 @@ export default function App() {
         <div className="container footer-bottom"><span>{copy.copyright.replace('{year}', String(new Date().getFullYear()))}</span><span>{copy.brandTagline}</span><a href="#beranda">{copy.backToTop}</a></div>
       </footer>
 
+      <WhatsAppButton label={copy.whatsappLabel} />
       {activeProduct && <ProductModal product={activeProduct} onClose={() => setActiveProduct(null)} english={english} copy={copy} />}
       {videoOpen && <VideoModal onClose={() => setVideoOpen(false)} copy={copy} />}
     </div>
