@@ -129,6 +129,26 @@ function ProductModal({
   );
 }
 
+function VideoModal({ onClose, copy }: { onClose: () => void; copy: HomeCopy }) {
+  return (
+    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <section className="video-modal" role="dialog" aria-modal="true" aria-label={copy.youtubePlayerTitle}>
+        <button className="modal-close" onClick={onClose} aria-label={copy.videoModalClose}><X size={20} /></button>
+        <div className="video-modal-frame">
+          <iframe
+            src="https://www.youtube.com/embed/0vJO2ewMlsU?autoplay=1&mute=1&playsinline=1&rel=0"
+            title={copy.youtubePlayerTitle}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            loading="eager"
+            allowFullScreen
+          />
+        </div>
+      </section>
+    </div>
+  );
+}
+
 const BASE_URL = import.meta.env.BASE_URL;
 
 const heroProducts = [
@@ -175,6 +195,7 @@ export default function App() {
   const [category, setCategory] = useState<ProductCategory>('Semua');
   const [search, setSearch] = useState('');
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
   const [dealerArea, setDealerArea] = useState('');
   const [message, setMessage] = useState('');
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
@@ -204,6 +225,7 @@ export default function App() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setActiveProduct(null);
+        setVideoOpen(false);
         setMobileOpen(false);
       }
     };
@@ -223,11 +245,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = activeProduct ? 'hidden' : '';
+    document.body.style.overflow = activeProduct || videoOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [activeProduct]);
+  }, [activeProduct, videoOpen]);
 
   const handleDealerSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -281,7 +303,7 @@ export default function App() {
               <p>{copy.heroDescription}</p>
               <div className="hero-buttons">
                 <a className="button button-light" href="#produk">{copy.exploreProducts} <ArrowUpRight size={17} /></a>
-                <a className="hero-text-link" href="#tentang"><span className="play-icon"><Play size={13} fill="currentColor" /></span> {copy.getToKnowSunRace}</a>
+                <button className="hero-text-link" type="button" onClick={() => setVideoOpen(true)}><span className="play-icon"><Play size={13} fill="currentColor" /></span> {copy.getToKnowSunRace}</button>
               </div>
               <div className="hero-footnote"><span className="hero-footnote-dot" /> {copy.heroFootnote}</div>
             </div>
@@ -435,6 +457,7 @@ export default function App() {
       </footer>
 
       {activeProduct && <ProductModal product={activeProduct} onClose={() => setActiveProduct(null)} english={english} copy={copy} />}
+      {videoOpen && <VideoModal onClose={() => setVideoOpen(false)} copy={copy} />}
     </div>
   );
 }

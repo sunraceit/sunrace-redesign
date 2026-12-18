@@ -4,6 +4,7 @@ import { LanguageSwitch, useLanguage, type Language } from './i18n';
 import { translations } from './translations';
 
 type AboutCopy = (typeof translations)[Language]['about'];
+const BASE_URL = import.meta.env.BASE_URL;
 
 export default function AboutPage() {
   const { language } = useLanguage();
@@ -34,7 +35,7 @@ export default function AboutPage() {
       <header className="site-header">
         <div className="header-inner container">
           <a className="brand" href="./#beranda" aria-label={`SunRace ${copy.navigation[0]}`}>
-            <img src="/Logo.png" alt="" className="brand-logo" />
+            <img src={`${BASE_URL}Logo.png`} alt="" className="brand-logo" />
           </a>
           <nav className={`main-nav ${mobileOpen ? 'nav-open' : ''}`} aria-label={copy.navigationLabel}>
             {['./#beranda', './#produk', './#tentang', './#dealer', './#dukungan'].map((href, index) => (
@@ -109,7 +110,7 @@ export default function AboutPage() {
         <div className="container footer-main">
           <div className="footer-brand-block">
             <a className="brand" href="./#beranda" aria-label={`SunRace ${copy.navigation[0]}`}>
-              <img src="/Logo.png" alt="" className="brand-logo" />
+              <img src={`${BASE_URL}Logo.png`} alt="" className="brand-logo" />
             </a>
             <p>{copy.footerDescription}</p>
           </div>
