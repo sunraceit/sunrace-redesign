@@ -32,9 +32,9 @@ function BrandMark({ label }: { label: string }) {
   return (
     <a className="brand" href="#beranda" aria-label={label}>
       <img
-        src="/Logo.png"
-        alt=""
         className="brand-logo"
+        src={`${import.meta.env.BASE_URL}Logo.png`}
+        alt="SunRace"
       />
     </a>
   );
@@ -129,13 +129,15 @@ function ProductModal({
   );
 }
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const heroProducts = [
   {
-    image: "/Diva.png",
+    image: `${BASE_URL}Diva.png`,
     name: "SunRace Diva",
   },
   {
-    image: "/Atlass.png",
+    image: `${BASE_URL}Atlass.png`,
     name: "SunRace Atlas",
   },
 ];
