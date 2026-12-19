@@ -197,6 +197,50 @@
     linear-gradient(110deg, #163d2a 0%, #153625 48%, #102b1e 100%);
 }
 
+/* Super-soft emerald ambient light behind the product, so the dark green reads
+   as depth instead of a flat fill. Sits above the base colour, below the canvas. */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 62% at 74% 44%, rgba(126, 176, 138, 0.2), transparent 72%),
+    radial-gradient(42% 50% at 88% 78%, rgba(198, 167, 106, 0.07), transparent 76%);
+}
+
+/* Flowing particle wave + dot-matrix layer. Behind every foreground element. */
+.hero-wave-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Foreground stack stays above the canvas. */
+.hero-content {
+  z-index: 2;
+}
+
+/* Retire the rigid static wire circles once the canvas layer is live.
+   They remain as the reduced-motion fallback. */
+.hero.has-hero-wave .hero-orbit {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Static fallback: no canvas layer, original wire circles stay visible. */
+  .hero-wave-canvas {
+    display: none;
+  }
+
+  .hero .hero-orbit {
+    opacity: 1;
+  }
+}
+
 .hero-texture {
   position: absolute;
   inset: 0;

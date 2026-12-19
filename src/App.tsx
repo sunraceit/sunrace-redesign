@@ -23,6 +23,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { products, type Product, type ProductCategory } from './data';
+import HeroWaveCanvas from './HeroWaveCanvas';
 import { LanguageSwitch, useLanguage, type Language } from './i18n';
 import { translations } from './translations';
 import WhatsAppButton from './WhatsAppButton';
@@ -1488,6 +1489,8 @@ export default function App() {
       <main>
         <section className="hero" id="beranda">
           <div className="hero-texture" />
+          <div className="hero-ambient" />
+          <HeroWaveCanvas />
           <div className="hero-content container">
             <div className="hero-copy">
               <span className="hero-kicker"><span className="kicker-line" /> {copy.heroKicker}</span>
