@@ -1073,6 +1073,16 @@
   color: white;
   position: relative;
   overflow: hidden;
+  --pattern-x: 0px;
+  --pattern-y: 0px;
+  --map-x: 0px;
+  --map-y: 0px;
+  --mini-x: 0px;
+  --mini-y: 0px;
+  --mini-static-x: 0px;
+  --circle-x: 0px;
+  --circle-y: 0px;
+  --compass-angle: 0deg;
 }
 
 .dealer-map-pattern {
@@ -1085,6 +1095,49 @@
     linear-gradient(0deg, transparent 49.5%, #a8c1a6 49.8%, transparent 50.1%);
   background-size: 190px 160px, 230px 200px, 150px 180px;
   mask-image: linear-gradient(90deg, transparent, black 30%, black 100%);
+  transform: translate3d(var(--pattern-x), var(--pattern-y), 0);
+  pointer-events: none;
+}
+
+.dealer-map-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(27deg, transparent 45%, #a8c1a6 45.3%, transparent 45.7%),
+    linear-gradient(115deg, transparent 48%, #a8c1a6 48.2%, transparent 48.6%),
+    linear-gradient(0deg, transparent 49.5%, #a8c1a6 49.8%, transparent 50.1%);
+  background-size: 190px 160px, 230px 200px, 150px 180px;
+  mask-image: radial-gradient(280px circle at var(--mx, -1000px) var(--my, -1000px), black 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.dealer-line-pulse-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dealer-section.has-canvas-lines .dealer-map-pattern {
+  opacity: 0;
+}
+
+.dealer-orbit-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dealer-section.is-pointer-active:not(.has-canvas-lines) .dealer-map-pattern::after {
+  opacity: 0.85;
 }
 
 .dealer-content {
@@ -1094,6 +1147,7 @@
   align-items: center;
   gap: 48px;
   position: relative;
+  z-index: 2;
 }
 
 .eyebrow-light {
@@ -1165,11 +1219,12 @@
   background: var(--green);
   color: white;
   border-radius: 3px;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .dealer-search button:hover {
   background: var(--green-deep);
+  transform: translateX(2px);
 }
 
 .dealer-message {
@@ -1188,6 +1243,7 @@
 .dealer-visual {
   min-height: 390px;
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   padding: 20px 0 48px;
@@ -1195,15 +1251,36 @@
   overflow: hidden;
 }
 
+.dealer-visual::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 45%;
+  left: 50%;
+  width: min(120%, 520px);
+  height: min(100%, 340px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    var(--green-deep) 0%,
+    var(--green-deep) 44%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
 .map-card {
   position: absolute;
+  z-index: 3;
   width: min(390px, 100%);
   height: 270px;
-  border: 1px solid rgba(231, 239, 228, 0.23);
+  border: 1px solid rgba(231, 239, 228, 0.055);
   border-radius: 50% 42% 48% 44%;
   overflow: hidden;
-  background: rgba(220, 235, 215, 0.05);
-  transform: rotate(-10deg);
+  background: rgba(220, 235, 215, 0.015);
+  transform: translate3d(var(--map-x), var(--map-y), 0) rotate(-10deg);
+  pointer-events: none;
 }
 
 .map-card::before,
@@ -1211,8 +1288,9 @@
   content: '';
   position: absolute;
   inset: 20px;
-  border: 1px solid rgba(217, 231, 211, 0.14);
+  border: 1px solid rgba(217, 231, 211, 0.05);
   border-radius: 44% 52% 43% 57%;
+  pointer-events: none;
 }
 
 .map-card::after {
@@ -1226,7 +1304,7 @@
   height: 1px;
   width: 120%;
   left: -10%;
-  background: rgba(222, 236, 216, 0.28);
+  background: rgba(222, 236, 216, 0.08);
   transform-origin: center;
 }
 
@@ -1248,36 +1326,66 @@
 .map-pin {
   position: absolute;
   z-index: 2;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(235, 240, 221, 0.48);
+  border-radius: 50%;
+  background: rgba(232, 240, 226, 0.11);
+  backdrop-filter: blur(5px);
   color: #d9c08b;
-  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
+  animation: dealer-pin-pulse 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.map-pin svg {
+  width: 13px;
+  height: 13px;
 }
 
 .pin-a {
-  left: 31%;
-  top: 30%;
+  left: 70%;
+  top: 10%;
 }
 
 .pin-b {
-  right: 24%;
-  bottom: 25%;
+  left: 7%;
+  top: 70%;
   color: #c0d5b8;
+  animation-delay: -2.4s;
 }
 
 .dealer-circle {
-  width: 174px;
-  height: 174px;
+  width: min(270px, 90%);
+  min-height: 108px;
   position: relative;
-  z-index: 2;
-  border-radius: 50%;
-  border: 1px solid rgba(240, 246, 237, 0.45);
-  background: #234d34;
+  z-index: 5;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   color: #d8c18e;
-  box-shadow: 0 0 0 13px rgba(222, 237, 218, 0.04), 0 0 0 28px rgba(222, 237, 218, 0.035);
+  transform: translate3d(var(--circle-x), var(--circle-y), 0);
+  pointer-events: none;
+}
+
+.dealer-circle::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(215, 190, 133, 0.14), rgba(215, 190, 133, 0.035) 44%, transparent 74%);
+  pointer-events: none;
+}
+
+.dealer-circle > svg {
+  transform: rotate(var(--compass-angle));
+  animation: dealer-compass-sway 5.6s ease-in-out infinite;
 }
 
 .dealer-circle span {
@@ -1285,29 +1393,56 @@
   color: #edf3eb;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   line-height: 1.55;
 }
 
 .dealer-mini-card {
   position: absolute;
-  z-index: 3;
+  z-index: 6;
   left: 4%;
   bottom: 24px;
   width: min(280px, calc(100% - 16px));
-  padding: 14px 16px;
+  padding: 14px 15px;
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #f6f7f3;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 18px;
+  background: rgba(245, 246, 242, 0.95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--green-deep);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.17);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), 0 3px 12px rgba(5, 23, 13, 0.1);
+  transform: translate3d(calc(var(--mini-static-x) + var(--mini-x)), var(--mini-y), 0);
+  translate: 0 0;
+  transition: translate 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dealer-mini-card:hover {
+  translate: 0 -2px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.19), 0 4px 14px rgba(5, 23, 13, 0.12);
+}
+
+.dealer-mini-card > svg:last-child {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 8px;
+  border: 1px solid rgba(29, 66, 43, 0.24);
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.dealer-mini-card:hover > svg:last-child {
+  transform: translate(2px, -2px);
 }
 
 .mini-pin {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
+  border-radius: 50%;
   background: #e8eee7;
   color: var(--green);
   display: grid;
@@ -1329,6 +1464,32 @@
 .dealer-mini-card small {
   color: #636f66;
   font-size: 12px;
+}
+
+.dealer-section.is-paused .dealer-map-pattern::after,
+.dealer-section.is-paused .dealer-mini-card,
+.dealer-section.is-paused .dealer-mini-card > svg:last-child,
+.dealer-section.is-paused .map-pin,
+.dealer-section.is-paused .dealer-circle > svg {
+  transition: none;
+  animation-play-state: paused;
+}
+
+@keyframes dealer-pin-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.82; }
+  50% { transform: scale(1.055); opacity: 1; }
+}
+
+@keyframes dealer-compass-sway {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pin,
+  .dealer-circle > svg {
+    animation: none !important;
+  }
 }
 
 /* Support & FAQ */
@@ -2131,7 +2292,7 @@
 
   .dealer-mini-card {
     left: 50%;
-    transform: translateX(-50%);
+    --mini-static-x: -50%;
     bottom: 16px;
   }
 
@@ -2185,6 +2346,15 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .dealer-mini-card:hover {
+    translate: 0 0 !important;
+  }
+
+  .dealer-mini-card:hover > svg:last-child,
+  .dealer-search button:hover {
+    transform: none !important;
   }
 }
 
